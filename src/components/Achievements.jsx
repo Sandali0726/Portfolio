@@ -59,7 +59,7 @@ export default function Achievements() {
   return (
     <section id="achievements" className="scroll-mt-16 w-full bg-gray-50 dark:bg-black py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionTitle title="Competitions" subtitle="Hackathons and ideathons where my teams reached the finals" />
+        <SectionTitle title="Competitions" />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {achievements.map((item) => (
             <CompetitionCard key={item.name} item={item} onOpen={() => setOpen(item)} />

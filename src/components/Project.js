@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { ExternalLink, Github, ChevronDown, ChevronUp } from "lucide-react";
-import { projects, otherProjects, githubProfile } from "../data";
+import { projects, githubProfile } from "../data";
 import { SectionTitle, TagList, BulletList } from "./ui";
 
 // Real screenshot if the project has one, otherwise themed placeholder art.
@@ -113,29 +113,6 @@ export default function Project() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
           {projects.map((project) => (
             <ProjectCard key={project.title} project={project} />
-          ))}
-        </div>
-
-        <h3 className="text-2xl font-semibold text-gray-900 dark:text-gray-100 text-center mt-16 mb-8">
-          More Projects
-        </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {otherProjects.map((project) => (
-            <a
-              key={project.title}
-              href={project.link}
-              target="_blank"
-              rel="noreferrer"
-              className="block bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 transition-colors duration-200 p-5"
-            >
-              <h4 className="font-semibold text-gray-900 dark:text-gray-100 mb-2 flex items-center justify-between">
-                {project.title}
-                <ExternalLink className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-              </h4>
-              <p className="text-sm text-gray-600 dark:text-gray-400">
-                {project.description}
-              </p>
-            </a>
           ))}
         </div>
 

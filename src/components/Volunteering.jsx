@@ -49,10 +49,7 @@ export default function Volunteering() {
   return (
     <section id="volunteering" className="scroll-mt-16 w-full bg-white dark:bg-black py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionTitle
-          title="Volunteering"
-          subtitle="Committees and events I have contributed to at the University of Moratuwa"
-        />
+        <SectionTitle title="Volunteering" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10 max-w-6xl mx-auto">
           {volunteering.map((item) => (
             <div key={item.role + item.event} className="flex items-center gap-5">
