@@ -81,6 +81,7 @@ export const education = [
   },
   {
     school: "Sri Lanka Singapore Friendship Girls' National School, Weeraketiya",
+    logo: "logos/ssfc.png",
     degree: "G.C.E. Advanced Level & Ordinary Level",
     period: "2013 – 2022",
     details: [

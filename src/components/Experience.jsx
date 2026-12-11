@@ -15,7 +15,7 @@ function TimelineCard({ icon: Icon, logo, logoFill, title, subtitle, period, chi
               className={`flex-shrink-0 h-14 w-14 rounded-lg ${
                 logoFill
                   ? "object-cover"
-                  : "bg-white object-contain p-1 border border-gray-200 dark:border-gray-700"
+                  : "object-contain"
               }`}
             />
           ) : (
