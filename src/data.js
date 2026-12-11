@@ -90,6 +90,7 @@ export const projects = [
   {
     title:
       "GPU-Accelerated Real-Time Small Multi-Drone Detection and Classification Using Radar",
+    image: "projects/drone-radar.jpg",
     visual: { icon: Radar, gradient: "from-slate-900 via-indigo-900 to-cyan-700" },
     subtitle: "Final Year Project (Ongoing)",
     period: "May 2026 – Present",
@@ -114,6 +115,7 @@ export const projects = [
   },
   {
     title: "Yumy – Food Delivery Platform",
+    image: "projects/yumy.jpg",
     visual: { icon: UtensilsCrossed, gradient: "from-orange-500 via-rose-500 to-pink-600" },
     subtitle: "Internship Project",
     period: "Dec 2025 – Jan 2026",
@@ -141,6 +143,7 @@ export const projects = [
   },
   {
     title: "FitNest – Fitness & Subscription Platform",
+    image: "projects/fitnest.jpg",
     visual: { icon: Dumbbell, gradient: "from-emerald-500 via-teal-600 to-cyan-700" },
     period: "Jul 2025 – Oct 2025",
     link: "https://github.com/hirunanimesh/FitNest",
@@ -165,6 +168,7 @@ export const projects = [
   },
   {
     title: "AgriLink – Agricultural Price Intelligence Platform",
+    image: "projects/agrilink.jpg",
     visual: { icon: Sprout, gradient: "from-lime-500 via-green-600 to-emerald-800" },
     subtitle: "Team Leader | SLT-Mobitel Code Blast 2.0 (Finalist)",
     link: "https://github.com/mSpace-dev/mspace-project",
@@ -211,6 +215,7 @@ export const projects = [
   },
   {
     title: "Bank Management System",
+    image: "projects/bank-management.jpg",
     visual: { icon: Landmark, gradient: "from-blue-800 via-indigo-700 to-violet-700" },
     link: "https://github.com/Kisara-k/bank-sys",
     points: [
