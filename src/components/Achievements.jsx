@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Award, Trophy, ExternalLink, Maximize2 } from "lucide-react";
+import { Trophy, ExternalLink, Maximize2 } from "lucide-react";
 import { certifications, achievements } from "../data";
 import { SectionTitle } from "./ui";
 import Lightbox, { imgUrl } from "./Lightbox";
@@ -73,11 +73,8 @@ export default function Achievements() {
           {certifications.map((cert) => (
             <div
               key={cert.name}
-              className="flex items-start gap-4 bg-white dark:bg-gray-900 p-5 rounded-xl border border-gray-200 dark:border-gray-800"
+              className="bg-white dark:bg-gray-900 p-5 rounded-xl border border-gray-200 dark:border-gray-800"
             >
-              <div className="flex-shrink-0 h-11 w-11 rounded-lg bg-gradient-to-r from-indigo-600 to-teal-500 text-white flex items-center justify-center">
-                <Award className="h-6 w-6" />
-              </div>
               <div>
                 <p className="font-semibold text-gray-900 dark:text-gray-100">{cert.name}</p>
                 <p className="text-gray-600 dark:text-gray-400">{cert.issuer}</p>

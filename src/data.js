@@ -358,7 +358,7 @@ export const achievements = [
   {
     name: "ComFix 2025 – Communication Ideathon",
     result: "Finalist",
-    detail: "Team Techtitan – Final 10",
+    detail: "Team Techtitan",
     date: "Jun 2025",
     image: "competitions/comfix-2025-certificate.jpg",
     link: "https://www.linkedin.com/feed/update/urn:li:activity:7335206407710941186/",
