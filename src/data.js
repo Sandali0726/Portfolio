@@ -27,6 +27,12 @@ export const profile = {
   },
 };
 
+// Contact form delivery (Web3Forms). Messages go to the email registered with this key.
+// The key is public by design: it can only be used to send messages to that inbox.
+export const contactForm = {
+  accessKey: "ecf1954b-0508-4c38-8bea-22f9899afb27",
+};
+
 export const experience = [
   {
     company: "Information Systems Associates (ISA) (Pvt) Ltd",
@@ -234,34 +240,6 @@ export const projects = [
 ];
 
 export const githubProfile = "https://github.com/Sandali0726?tab=repositories";
-
-// Earlier projects that are not on the CV, shown in a compact list.
-export const otherProjects = [
-  {
-    title: "RPAL Interpreter",
-    description:
-      "Interpreter for the RPAL language in Python: lexer, parser, AST and a CSE machine.",
-    link: "https://github.com/Gangadari11/RPAL-Interpreter",
-  },
-  {
-    title: "Fantasy Cricket Team Builder",
-    description:
-      "Next.js app for building a fantasy cricket team from university players based on their statistics.",
-    link: "https://github.com/Dulakshi-2002/Spirit11",
-  },
-  {
-    title: "SecureConnect",
-    description:
-      "MERN application with JWT-based login and registration.",
-    link: "https://github.com/Dulakshi-2002/SecureConnect",
-  },
-  {
-    title: "Telegram Bot",
-    description:
-      "AI joke bot built with LangChain and the Hugging Face API, deployed on Railway.",
-    link: "https://github.com/Sandali0726/Telegram-Bot",
-  },
-];
 
 export const skills = [
   {
