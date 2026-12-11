@@ -1,4 +1,8 @@
 import React, { useState } from "react";
+import { Mail, Github, Linkedin } from "lucide-react";
+import { profile } from "../data";
+import { SectionTitle } from "./ui";
+
 export default function Contact() {
   const [formData, setFormData] = useState({
     name: "",
@@ -6,58 +10,85 @@ export default function Contact() {
     message: "",
   });
 
-  const handlechange = (e) => {
+  const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
+
+  // Opens the visitor's email app with the message filled in.
   const handleSubmit = (e) => {
     e.preventDefault();
-    const mailtoLink = `mailto:your-email@example.com?subject=Portfolio Contact: ${formData.name}&body=Name: ${formData.name}%0D%0AEmail: ${formData.email}%0D%0A%0D%0AMessage:%0D%0A${formData.message}`;
-    window.location.href = mailtoLink;
+    const subject = encodeURIComponent(`Portfolio Contact: ${formData.name}`);
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+    );
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
     setFormData({ name: "", email: "", message: "" });
   };
-  return (
-    <div className="min-h-screen w-full bg-gradient-to-b from-white to-gray-50 py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-teal-600 bg-clip-text text-transparent">
-            Contact Us
-          </h2>
-          <p className="mt-4 text-xl text-center text-gray-600 font-semibold">
-            Let's connect and explore
-          </p>
-        </div>
 
-        {/* Contact form */}
-        <div className="max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-lg">
-          <form onSubmit={handleSubmit} className="space-y-6">
+  const inputClass =
+    "mt-1 block w-full border border-gray-300 dark:border-gray-700 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500";
+
+  return (
+    <section
+      id="contact"
+      className="scroll-mt-16 w-full bg-gray-50 dark:bg-black py-16"
+    >
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionTitle
+          title="Contact Me"
+          subtitle="Open to internships, full-time software engineering roles and collaborations. Let's connect!"
+        />
+
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
+          <div className="md:col-span-2 bg-gradient-to-br from-indigo-600 via-purple-600 to-teal-500 text-white p-8 rounded-xl shadow-lg space-y-6">
+            <h3 className="text-2xl font-semibold">Get in touch</h3>
+            <a
+              href={`mailto:${profile.email}`}
+              className="flex items-center gap-3 hover:text-teal-100 break-all"
+            >
+              <Mail className="h-5 w-5 flex-shrink-0" /> {profile.email}
+            </a>
+            <a
+              href={profile.links.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-3 hover:text-teal-100"
+            >
+              <Linkedin className="h-5 w-5" /> Sandali Jayawardhana
+            </a>
+            <a
+              href={profile.links.github}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-3 hover:text-teal-100"
+            >
+              <Github className="h-5 w-5" /> Sandali0726
+            </a>
+          </div>
+
+          <form
+            onSubmit={handleSubmit}
+            className="md:col-span-3 bg-white dark:bg-gray-900 p-8 rounded-xl shadow-lg dark:shadow-black/50 border border-gray-200 dark:border-gray-800 space-y-5"
+          >
             <div>
-              <label
-                htmlFor="name"
-                className="block text-sm font-medium text-gray-700 mb-5"
-              >
-                Name:
+              <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                Name
               </label>
               <input
                 type="text"
                 id="name"
                 name="name"
-                placeholder="name"
+                placeholder="Your name"
                 value={formData.name}
-                onChange={handlechange}
+                onChange={handleChange}
                 required
-                className="mt-1 block w-full border-gray-300 rounded p-3"
+                className={inputClass}
               />
             </div>
             <div>
-              <label
-                htmlFor="email"
-                className="block text-sm font-medium text-gray-700 mb-5"
-              >
-                Email:
+              <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                Email
               </label>
               <input
                 type="email"
@@ -65,39 +96,35 @@ export default function Contact() {
                 name="email"
                 placeholder="example@gmail.com"
                 value={formData.email}
-                onChange={handlechange}
+                onChange={handleChange}
                 required
-                className="mt-1 block w-full border-gray-300 rounded p-3"
+                className={inputClass}
               />
             </div>
             <div>
-              <label
-                htmlFor="text"
-                className="block text-sm font-medium text-gray-700 mb-5"
-              >
-                Message:
+              <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                Message
               </label>
-              <input
-                type="text"
+              <textarea
                 id="message"
                 name="message"
-                placeholder="Message"
+                placeholder="Your message"
                 rows="4"
                 value={formData.message}
-                onChange={handlechange}
+                onChange={handleChange}
                 required
-                className="mt-1 block w-full border-gray-300 rounded p-3"
+                className={inputClass}
               />
             </div>
             <button
               type="submit"
-              className="w-full px-6 py-3 bg-gradient-to-r from-indigo-700 to-purple-700 text-white font-semibold"
+              className="w-full px-6 py-3 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold hover:opacity-90"
             >
-              Submit
+              Send Message
             </button>
           </form>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

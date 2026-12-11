@@ -1,5 +1,6 @@
 import React from "react";
-import { Github, Linkedin, Twitter } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
+import { profile } from "../data";
 
 function Footer() {
   return (
@@ -7,73 +8,42 @@ function Footer() {
       <div className="max-w-7xl mx-auto px-4 py-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="text-center md:text-left">
-            <h3 className="text-xl font-bold mb-4">Sandali Jayawardhana</h3>
-            <p className="text-white/80">
-              Building the future of web development
-            </p>
+            <h3 className="text-xl font-bold mb-2">{profile.name}</h3>
+            <p className="text-white/80">Software Engineer | CSE Undergraduate</p>
           </div>
 
           <div className="text-center">
-            <h3 className="text-xl font-bold mb-4">Quick Links</h3>
-            <ul className="space-y-2">
-              <li>
-                <a
-                  href="#about"
-                  className="text-white/80 hover:text-teal-200 transition-colors duration-200"
-                >
-                  About
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#projects"
-                  className="text-white/80 hover:text-teal-200 transition-colors duration-200"
-                >
-                  Projects
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#contact"
-                  className="text-white/80 hover:text-teal-200 transition-colors duration-200"
-                >
-                  Contact
-                </a>
-              </li>
-            </ul>
+            <h3 className="text-xl font-bold mb-2">Quick Links</h3>
+            <div className="flex flex-wrap justify-center gap-4">
+              <a href="#about" className="text-white/80 hover:text-teal-100">About</a>
+              <a href="#experience" className="text-white/80 hover:text-teal-100">Experience</a>
+              <a href="#projects" className="text-white/80 hover:text-teal-100">Projects</a>
+              <a href="#contact" className="text-white/80 hover:text-teal-100">Contact</a>
+            </div>
           </div>
 
           <div className="text-center md:text-right">
-            <h3 className="text-xl font-bold mb-4">Connect</h3>
+            <h3 className="text-xl font-bold mb-2">Connect</h3>
             <div className="flex justify-center md:justify-end space-x-4">
-              <a
-                href="https://github.com/Sandali0726"
-                className="text-white/80 hover:text-teal-200 transition-colors duration-200"
-              >
+              <a href={profile.links.github} target="_blank" rel="noreferrer" className="text-white/80 hover:text-teal-100">
                 <span className="sr-only">GitHub</span>
                 <Github className="h-6 w-6" />
               </a>
-              <a
-                href="https://www.linkedin.com/in/sandali-sathsarani-jayawardhana-913372265/"
-                className="text-white/80 hover:text-teal-200 transition-colors duration-200"
-              >
+              <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="text-white/80 hover:text-teal-100">
                 <span className="sr-only">LinkedIn</span>
                 <Linkedin className="h-6 w-6" />
               </a>
-              <a
-                href="#"
-                className="text-white/80 hover:text-teal-200 transition-colors duration-200"
-              >
-                <span className="sr-only">Twitter</span>
-                <Twitter className="h-6 w-6" />
+              <a href={`mailto:${profile.email}`} className="text-white/80 hover:text-teal-100">
+                <span className="sr-only">Email</span>
+                <Mail className="h-6 w-6" />
               </a>
             </div>
           </div>
         </div>
 
-        <div className="mt-8 pt-8 border-t border-white/10 text-center">
+        <div className="mt-8 pt-6 border-t border-white/20 text-center">
           <p className="text-white/80">
-            © 2025 Sandali Jayawardhana. All rights reserved.
+            © {new Date().getFullYear()} {profile.name}. All rights reserved.
           </p>
         </div>
       </div>

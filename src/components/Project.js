@@ -1,139 +1,150 @@
-import React from "react";
-import { ExternalLink } from "lucide-react";
-export default function Project() {
-  const projects = [
-    {
-      id: 1,
-      title: "React Fullstack App",
-      description:
-        " This project is a full-stack web application built with React for the frontend and Node.js with Express for the backend. It includes user authentication, post creation, comments, and likes functionality.",
-      link: "https://github.com/Sandali0726/ReactFullstackApp",
-      technologies: ["React", "Node.js"],
-    },
-    {
-      id: 2,
-      title: "E-commerce-App",
-      description: "A simple E-commerce-App.",
-      link: "https://github.com/Sandali0726/E-commerce-App",
-      technologies: [
-        "React JS",
-        "MongoDB",
-        "Express JS",
-        "Node JS",
-        "Stripe",
-        "Razorpay",
-      ],
-    },
-    {
-      id: 3,
-      title: "Food-Delivery-Website",
-      description:
-        "A modern portfolio website built with React and Tailwind CSS.",
-      link: "https://github.com/Sandali0726/Food-Delivery-Website",
-      technologies: ["React JS", "MongoDB", "Express", "Node JS", "Strip "],
-    },
-    {
-      id: 4,
-      title: "RPAL-Interpreter",
-      description:
-        " Developed a fully functional interpreter for the Right Reference Programming Language (RPAL) from scratch using Python. Implemented all key components of a compiler including Lexer, Parser, Abstract Syntax Tree (AST), and a Control Stack Environment (CSE) Machine.",
-      link: "https://github.com/Gangadari11/RPAL-Interpreter",
-      technologies: ["python"],
-    },
-    {
-      id: 5,
-      title: "SecureConnect",
-      description:
-        "This is a full-stack MERN application that demonstrates the implementation of login and registration functionality using JSON Web Tokens (JWT) for secure authentication. It provides an intuitive user experience with both frontend and backend components. The app is built using MongoDB, Express, React, and Node.js.",
-      link: "https://github.com/Dulakshi-2002/SecureConnect",
-      technologies: [
-        "React.js",
-        "React Router DOM",
-        "Toastify",
-        "Node.js",
-        "Express",
-        "MongoDB",
-        "JWT",
-      ],
-    },
-    {
-      id: 6,
-      title: "Bank Management System",
-      description:
-        "This project is a Bank Management System (BMS) that allows users to manage their bank accounts, apply for loans, and make installment payments. The system is built using a combination of React for the frontend and Node.js with Express for the backend. The database is managed using MySQL.",
-      link: "https://github.com/Kisara-k/bank-sys",
-      technologies: ["React", "MySQL", "Node.js"],
-    },
-    {
-      id: 7,
-      title: "Telegram-Bot",
-      description:
-        "A fun and interactive Telegram bot that generates AI-powered jokes using Langchain,Hugging Face API, and is deployed on Railway. Built during the Dev Town Bootcamp to demonstrate Python automation, AI integration, and bot deployment.",
-      link: "https://github.com/Sandali0726/Telegram-Bot",
-      technologies: ["python"],
-    },
-    {
-      id: 8,
-      title: "Fantasy Cricket Team Builder",
-      description:
-        "A web application that allows users to build their fantasy cricket team by selecting players from various universities based on their statistics and performance.",
-      link: "https://github.com/Dulakshi-2002/Spirit11",
-      technologies: [
-        "Next.js",
-        "React",
-        "Tailwind CSS",
-        "Next.js",
-        "API Routes",
-        "CSV file",
-        "Vercel",
-      ],
-    },
-  ];
+import React, { useState } from "react";
+import { ExternalLink, Github, ChevronDown, ChevronUp } from "lucide-react";
+import { projects, otherProjects, githubProfile } from "../data";
+import { SectionTitle, TagList, BulletList } from "./ui";
 
+const VISIBLE_POINTS = 2;
+
+// Real screenshot if the project has one, otherwise themed placeholder art.
+function ProjectImage({ project }) {
+  if (project.image) {
+    return (
+      <img
+        src={`${process.env.PUBLIC_URL}/${project.image}`}
+        alt={project.title}
+        loading="lazy"
+        className={`h-52 w-full ${project.imageClass || "object-cover"}`}
+      />
+    );
+  }
+  const { icon: Icon, gradient } = project.visual;
   return (
-    <div className="min-h-screen w-full bg-gradient-to-b from-white to-gray-50 py-16">
-      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-teal-600 bg-clip-text text-transparent">
-            My Projects
-          </h2>
-          <p className="mt-4 text-xl text-center text-gray-600 font-semibold">
-            A showcase of all projects that I have made
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-col-2 lg:grid-cols-3 gap-10">
-          {projects.map((project, index) => (
-            <div
-              key={project.id}
-              className="bg-white rounded-xl shadow-lg hover:shadow-xl hover:border-2 hover:border-indigo-500 transition-all duration-200 p-5"
-            >
-              <h2 className="text-2xl font-semibold text-gray-800 mb-5">
-                {project.title}
-              </h2>
-              <p className="text-gray-600 mb-5">{project.description}</p>
-              <div className="flex flex-wrap gap-4 mb-2">
-                {project.technologies.map((tech, index) => (
-                  <div
-                    key={index}
-                    className="px-3 py-2 bg-indigo-100 text-indigo-800 rounded-full text-sm font-medium"
-                  >
-                    {tech}
-                  </div>
-                ))}
-              </div>
-              <a
-                href={project.link}
-                target="_blank"
-                className="inline-flex items-center text-indigo-600 hover:text-indigo-800 font-semibold transition-all duration-200"
-              >
-                View Project
-                <ExternalLink className="w-4 h-4 ml-2" />
-              </a>
-            </div>
-          ))}
-        </div>
+    <div
+      className={`relative h-52 w-full overflow-hidden bg-gradient-to-br ${gradient} flex items-center justify-center`}
+    >
+      <div className="absolute -top-10 -left-10 h-40 w-40 rounded-full bg-white/10" />
+      <div className="absolute -bottom-16 -right-8 h-56 w-56 rounded-full bg-white/10" />
+      <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:18px_18px]" />
+      <div className="relative h-24 w-24 rounded-2xl bg-white/15 backdrop-blur border border-white/30 flex items-center justify-center shadow-xl">
+        <Icon className="h-12 w-12 text-white" />
       </div>
     </div>
+  );
+}
+
+function ProjectCard({ project }) {
+  const [expanded, setExpanded] = useState(false);
+  const hasMore = project.points.length > VISIBLE_POINTS;
+  const points = expanded ? project.points : project.points.slice(0, VISIBLE_POINTS);
+
+  return (
+    <div className="flex flex-col overflow-hidden bg-white dark:bg-gray-900 rounded-xl shadow-lg dark:shadow-black/50 border border-gray-200 dark:border-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 transition-colors duration-200">
+      <ProjectImage project={project} />
+      <div className="flex flex-col flex-grow p-6">
+        <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
+          {project.title}
+        </h3>
+        <div className="flex flex-wrap justify-between gap-x-4 text-sm mt-1 mb-4">
+          {project.subtitle && (
+            <span className="text-indigo-600 dark:text-indigo-400 font-medium">
+              {project.subtitle}
+            </span>
+          )}
+          {project.period && (
+            <span className="text-gray-500">{project.period}</span>
+          )}
+        </div>
+
+        <div className="flex-grow mb-5">
+          <BulletList items={points} />
+          {hasMore && (
+            <button
+              onClick={() => setExpanded(!expanded)}
+              className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:underline"
+            >
+              {expanded ? (
+                <>
+                  Show less <ChevronUp className="h-4 w-4" />
+                </>
+              ) : (
+                <>
+                  Show more <ChevronDown className="h-4 w-4" />
+                </>
+              )}
+            </button>
+          )}
+        </div>
+
+        <div className="mb-5">
+          <TagList items={project.tech} />
+        </div>
+
+        {project.link && (
+          <a
+            href={project.link}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 font-semibold"
+          >
+            <Github className="w-4 h-4 mr-2" />
+            View on GitHub
+            <ExternalLink className="w-4 h-4 ml-2" />
+          </a>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default function Project() {
+  return (
+    <section id="projects" className="scroll-mt-16 w-full bg-white dark:bg-black py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionTitle
+          title="Featured Projects"
+          subtitle="Selected projects in full-stack development, microservices and research"
+        />
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {projects.map((project) => (
+            <ProjectCard key={project.title} project={project} />
+          ))}
+        </div>
+
+        <h3 className="text-2xl font-semibold text-gray-900 dark:text-gray-100 text-center mt-16 mb-8">
+          More Projects
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {otherProjects.map((project) => (
+            <a
+              key={project.title}
+              href={project.link}
+              target="_blank"
+              rel="noreferrer"
+              className="block bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 transition-colors duration-200 p-5"
+            >
+              <h4 className="font-semibold text-gray-900 dark:text-gray-100 mb-2 flex items-center justify-between">
+                {project.title}
+                <ExternalLink className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+              </h4>
+              <p className="text-sm text-gray-600 dark:text-gray-400">
+                {project.description}
+              </p>
+            </a>
+          ))}
+        </div>
+
+        <div className="text-center mt-12">
+          <a
+            href={githubProfile}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold border-2 border-indigo-600 text-indigo-600 dark:text-indigo-400 dark:border-indigo-400 hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-500 dark:hover:text-white transition-colors duration-200"
+          >
+            <Github className="h-5 w-5" /> Explore more on GitHub
+          </a>
+        </div>
+      </div>
+    </section>
   );
 }
