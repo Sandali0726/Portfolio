@@ -32,7 +32,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="scroll-mt-16 w-full bg-white dark:bg-black py-16"
+      className="scroll-mt-16 w-full bg-gray-50 dark:bg-black py-16"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionTitle

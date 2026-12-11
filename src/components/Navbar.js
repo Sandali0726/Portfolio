@@ -9,6 +9,7 @@ const links = [
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
   { id: "achievements", label: "Achievements" },
+  { id: "volunteering", label: "Volunteering" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -71,13 +72,13 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-16">
             <a
               href="#about"
-              className="text-xl font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-teal-500 bg-clip-text text-transparent"
+              className="whitespace-nowrap text-xl font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-teal-500 bg-clip-text text-transparent"
             >
               {profile.name}
             </a>
 
             {/* Desktop navigation */}
-            <ul className="hidden lg:flex items-center space-x-1">
+            <ul className="hidden xl:flex items-center space-x-1">
               {links.map((link) => (
                 <li key={link.id}>
                   <a href={`#${link.id}`} className={linkClass(link.id)}>
@@ -87,19 +88,19 @@ export default function Navbar() {
               ))}
             </ul>
 
-            <div className="hidden lg:flex items-center gap-3">
+            <div className="hidden xl:flex items-center gap-3">
               {ThemeButton}
               <a
                 href={cvUrl}
                 download
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-90"
+                className="whitespace-nowrap inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-90"
               >
                 <Download className="h-4 w-4" /> Download CV
               </a>
             </div>
 
             {/* Mobile controls */}
-            <div className="flex lg:hidden items-center gap-2">
+            <div className="flex xl:hidden items-center gap-2">
               {ThemeButton}
               <button
                 onClick={() => setMenuOpen(true)}
@@ -115,7 +116,7 @@ export default function Navbar() {
 
       {/* Mobile slide-in menu (outside <nav>: its backdrop blur would trap a fixed panel) */}
       <div
-        className={`lg:hidden fixed inset-0 z-[60] ${isMenuOpen ? "" : "pointer-events-none"}`}
+        className={`xl:hidden fixed inset-0 z-[60] ${isMenuOpen ? "" : "pointer-events-none"}`}
         aria-hidden={!isMenuOpen}
       >
         <div

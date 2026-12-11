@@ -1,6 +1,6 @@
 import React from "react";
-import { Award, Trophy, Users, ExternalLink } from "lucide-react";
-import { certifications, achievements, activities } from "../data";
+import { Award, Trophy, ExternalLink } from "lucide-react";
+import { certifications, achievements } from "../data";
 import { SectionTitle } from "./ui";
 
 function Card({ icon: Icon, title, children }) {
@@ -34,9 +34,9 @@ function MaybeLink({ href, label }) {
 export default function Achievements() {
   return (
     <section id="achievements" className="scroll-mt-16 w-full bg-gray-50 dark:bg-black py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionTitle title="Achievements & Activities" />
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionTitle title="Achievements & Certifications" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <Card icon={Trophy} title="Competitions">
             {achievements.map((item) => (
               <li key={item.name}>
@@ -57,13 +57,6 @@ export default function Achievements() {
             ))}
           </Card>
 
-          <Card icon={Users} title="Extracurricular">
-            {activities.map((activity) => (
-              <li key={activity} className="text-gray-700 dark:text-gray-300">
-                {activity}
-              </li>
-            ))}
-          </Card>
         </div>
       </div>
     </section>

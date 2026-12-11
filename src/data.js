@@ -352,12 +352,62 @@ export const achievements = [
   },
 ];
 
-export const activities = [
-  "Logistics Committee – RoboGames 2024",
-  "Partnership Development Team – CSE 40",
-  "Programme & Logistics Committee – IEEE RAS",
-  "Publicity Committee – IEEE NPSS",
-  "Events Committee – Stratum 2025",
-  "Programme Committee – Rise Up Mora 2025",
-  "Publicity Committee – Beyond The Pages (IEEE RAS)",
+// Volunteering roles. `images` open in a pop-up; the first one is the card thumbnail.
+// `thumbPosition` picks which part of the picture shows in the card (CSS object-position).
+export const volunteering = [
+  {
+    role: "Events Committee Member",
+    event: "STRATUM 2025",
+    org: "IEEE IAS Student Branch Chapter, University of Moratuwa",
+    period: "Jun – Oct 2025",
+    images: ["volunteering/stratum-2025-certificate.jpg"],
+  },
+  {
+    role: "Programme Committee Member",
+    event: "Rise Up Mora 2025",
+    org: "IEEE Student Branch, University of Moratuwa",
+    period: "2025",
+    images: ["volunteering/rise-up-mora-2025.jpg"],
+    thumbPosition: "center 15%",
+  },
+  {
+    role: "Publicity Committee Member",
+    event: "Beyond The Pages 1.0",
+    org: "IEEE Robotics & Automation Society, University of Moratuwa",
+    period: "Mar – May 2025",
+    images: [
+      "volunteering/beyond-the-pages-certificate.jpg",
+      "volunteering/beyond-the-pages-publicity.jpg",
+    ],
+  },
+  {
+    role: "Programme & Logistics Committee Member",
+    event: "IEEE RAS Term 24/25",
+    org: "IEEE Robotics & Automation Society, University of Moratuwa",
+    period: "2024 – 2025",
+    images: ["volunteering/ieee-ras-programme-logistics.jpg"],
+    thumbPosition: "center 20%",
+  },
+  {
+    role: "Publicity Committee Member",
+    event: "IEEE NPSS Term 24/25",
+    org: "IEEE Nuclear & Plasma Sciences Society, University of Moratuwa",
+    period: "2024 – 2025",
+    images: ["volunteering/ieee-npss-publicity.jpg"],
+    thumbPosition: "center 20%",
+  },
+  {
+    role: "Logistics Committee Member",
+    event: "IESL RoboGames 2024",
+    org: "IESL & University of Moratuwa",
+    period: "2024 – 2025",
+    images: ["volunteering/robogames-2024.jpg"],
+  },
+  {
+    role: "Partnership Development Team Member",
+    event: "CSE 40",
+    org: "Dept. of Computer Science & Engineering, University of Moratuwa",
+    // No picture yet: add one to public/volunteering and list it in `images`.
+    images: [],
+  },
 ];

@@ -4,6 +4,7 @@ import Experience from "./components/Experience";
 import Skill from "./components/Skill";
 import Project from "./components/Project";
 import Achievements from "./components/Achievements";
+import Volunteering from "./components/Volunteering";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
@@ -16,6 +17,7 @@ export default function App() {
       <Skill />
       <Project />
       <Achievements />
+      <Volunteering />
       <Contact />
       <Footer />
     </div>
