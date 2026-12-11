@@ -1,0 +1,341 @@
+// All portfolio content lives here, so the site can be kept in sync with the CV.
+
+export const profile = {
+  name: "Sandali Jayawardhana",
+  initials: "SJ",
+  title: "Computer Science & Engineering Undergraduate | Software Engineer",
+  about:
+    "Motivated Computer Science and Engineering undergraduate with a strong interest in solving complex problems through software engineering disciplines. Experienced in full-stack development, passionate about designing efficient and scalable software solutions. A dedicated learner and collaborative team member committed to creating high-quality, user-centered solutions that address real-world challenges.",
+  email: "sandali.22@cse.mrt.ac.lk",
+  links: {
+    github: "https://github.com/Sandali0726",
+    linkedin:
+      "https://www.linkedin.com/in/sandali-sathsarani-jayawardhana-913372265/",
+    leetcode: "https://leetcode.com/u/jayawardhanasandali2/",
+    hackerrank: "https://www.hackerrank.com/profile/SSJ_LIFE",
+  },
+};
+
+export const experience = [
+  {
+    company: "Information Systems Associates (ISA) (Pvt) Ltd",
+    role: "Software Engineering Intern | AeroPORT Team (Departure Control System)",
+    period: "Dec 2025 – May 2026",
+    points: [
+      "Developed and enhanced backend services using Java Spring Boot in a microservices architecture, using gRPC for inter-service calls and Apache Kafka for event-driven communication.",
+      "Delivered the Email Onboard Documents feature end-to-end: React UI, Redux state management, REST API integration, and extending the backend email service to support multiple recipients.",
+      "Implemented audit transaction tracking for passenger details and comments, generating structured audit records sent to the central Audit Service via Kafka.",
+      "Refactored the Passenger Details View onto a dedicated API, removing stale Redux cache data and unneeded payload in unrelated API responses.",
+      "Wrote BDD tests (Cucumber, Scala), JUnit backend tests and Jest frontend tests, keeping coverage above 80%; resolved SonarQube issues and critical bugs.",
+    ],
+    tech: [
+      "Java",
+      "Spring Boot",
+      "React",
+      "Redux",
+      "gRPC",
+      "Apache Kafka",
+      "PostgreSQL",
+      "Oracle DB",
+      "Docker",
+      "JUnit",
+      "Jest",
+      "Cucumber",
+      "SonarQube",
+      "Jira",
+      "Bitbucket",
+    ],
+  },
+  {
+    company: "University of Moratuwa",
+    role: "Teaching Assistant | Communication Skills",
+    period: "Jul 2026 – Dec 2026",
+    points: [
+      "Assisted in conducting the Communication Skills module under the supervision of Dr. Nisansa de Silva and Ms. Vishaka Nanayakkara.",
+    ],
+    tech: [],
+  },
+];
+
+export const education = [
+  {
+    school: "University of Moratuwa",
+    degree: "B.Sc. Engineering (Hons) in Computer Science & Engineering",
+    period: "2023 – Present",
+    details: ["CGPA: 3.48 / 4.00"],
+  },
+  {
+    school: "Sri Lanka Singapore Friendship Girls' National School, Weeraketiya",
+    degree: "G.C.E. Advanced Level & Ordinary Level",
+    period: "2013 – 2022",
+    details: [
+      "G.C.E. A/L 2021 (Physical Science): 3A | Z-score 2.6007 | District Rank 2 | Island Rank 78",
+      "G.C.E. O/L 2018: 8A 1C",
+    ],
+  },
+];
+
+export const projects = [
+  {
+    title:
+      "GPU-Accelerated Real-Time Small Multi-Drone Detection and Classification Using Radar",
+    subtitle: "Final Year Project (Ongoing)",
+    period: "May 2026 – Present",
+    points: [
+      "Building a real-time, GPU-accelerated FMCW radar system to detect multiple small drones at once in urban environments.",
+      "Classifying targets by rotor configuration (single-, two-, three-, four- and six-rotor) and separating drones from non-drone targets such as birds.",
+      "Implemented Range-OMP for fine multi-target range estimation and developed a micro-Doppler feature extraction pipeline.",
+      "Validated public datasets (DIAT-µSAT) and generated synthetic radar data for classification model training.",
+    ],
+    tech: [
+      "Python",
+      "MATLAB",
+      "CUDA",
+      "TI IWR6843ISK FMCW Radar",
+      "DCA1000EVM",
+      "RadMamba",
+      "CNN",
+      "Jetson Orin Nano",
+      "NumPy",
+      "SciPy",
+    ],
+  },
+  {
+    title: "Yumy – Food Delivery Platform",
+    subtitle: "Internship Project",
+    period: "Dec 2025 – Jan 2026",
+    link: "https://github.com/Sandali0726/Food-Delivery-App",
+    points: [
+      "Multi-role platform where customers browse restaurants, place orders and track deliveries in real time.",
+      "Designed and built the Customer, Restaurant and Rider microservices end-to-end with REST APIs, gRPC calls and Kafka event streaming.",
+      "Built restaurant order management, live rider tracking (WebSockets, Mapbox) and JWT / Google OAuth role-based authentication.",
+    ],
+    tech: [
+      "Java",
+      "Spring Boot",
+      "React",
+      "Vite",
+      "PostgreSQL",
+      "Apache Kafka",
+      "gRPC",
+      "WebSockets",
+      "JWT",
+      "Google OAuth",
+      "Docker",
+      "Mapbox",
+      "Cloudinary",
+    ],
+  },
+  {
+    title: "FitNest – Fitness & Subscription Platform",
+    period: "Jul 2025 – Oct 2025",
+    link: "https://github.com/hirunanimesh/FitNest",
+    points: [
+      "Role-based microservice platform for gym members, trainers and gyms.",
+      "Developed the Trainer and User services end-to-end (frontend, backend, database) and contributed to documentation.",
+      "Supports subscription purchases (Stripe), workout scheduling, BMI & weight tracking and location-based trainer/gym search with Google Maps.",
+    ],
+    tech: [
+      "Next.js",
+      "Node.js",
+      "Supabase",
+      "Apache Kafka",
+      "Stripe",
+      "Google Maps API",
+      "OAuth",
+      "Cloudinary",
+      "Docker",
+      "Vercel",
+      "Railway",
+    ],
+  },
+  {
+    title: "AgriLink – Agricultural Price Intelligence Platform",
+    subtitle: "Team Leader | SLT-Mobitel Code Blast 2.0 (Finalist)",
+    link: "https://github.com/mSpace-dev/mspace-project",
+    points: [
+      "Agricultural marketplace for Sri Lanka connecting farmers, sellers and customers, with real-time wholesale and retail prices by category and district.",
+      "Led a 4-member team, designed the system architecture and built the frontend, Next.js API routes, MongoDB models and JWT authentication.",
+      "Integrated AI demand forecasting and price prediction served from a Python FastAPI model.",
+      "Built automated price alerts (SMS and email newsletters) and an admin panel for users, campaigns and market data.",
+    ],
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "MongoDB",
+      "JWT",
+      "Python FastAPI",
+      "Scikit-learn",
+      "Nodemailer",
+    ],
+  },
+  {
+    title: "Campus Wi-Fi vs Cellular Performance Study",
+    period: "Nov 2026 – Dec 2026",
+    link: "https://github.com/Sandali0726/Campus-wifi-vs-cellular",
+    points: [
+      "Built a Kotlin Android app that logs signal strength, latency, download speed, GPS position and network events every 10 s to CSV.",
+      "Set up a laptop probe server and validated readings against WiFiAnalyzer (within 3–5 dB) and server logs.",
+      "Compared campus Wi-Fi and LTE along a 5-point route at peak and off-peak times over 1,140 probes.",
+      "Wrote a reproducible Python analysis: Wi-Fi was faster where available, but cellular was far more reliable (99.5% vs 65% success).",
+    ],
+    tech: [
+      "Kotlin",
+      "Android",
+      "Python",
+      "Pandas",
+      "NumPy",
+      "SciPy",
+      "Matplotlib",
+    ],
+  },
+  {
+    title: "Bank Management System",
+    link: "https://github.com/Kisara-k/bank-sys",
+    points: [
+      "Banking system with Savings, Checking and Fixed Deposit accounts, same-bank fund transfers and withdrawals with account-type limits.",
+      "Built branch and online loan workflows (online loans up to 60% of FD value) with automatic monthly installment calculation.",
+      "Designed the ACID-compliant MySQL schema with keys and indexing, and connected the React frontend to Express REST APIs.",
+      "Added branch-wise manager reports on total transactions and late loan installments.",
+    ],
+    tech: ["React.js", "Axios", "Node.js", "Express.js", "MySQL"],
+  },
+];
+
+// Earlier projects that are not on the CV, shown in a compact list.
+export const otherProjects = [
+  {
+    title: "RPAL Interpreter",
+    description:
+      "Interpreter for the RPAL language in Python: lexer, parser, AST and a CSE machine.",
+    link: "https://github.com/Gangadari11/RPAL-Interpreter",
+  },
+  {
+    title: "Fantasy Cricket Team Builder",
+    description:
+      "Next.js app for building a fantasy cricket team from university players based on their statistics.",
+    link: "https://github.com/Dulakshi-2002/Spirit11",
+  },
+  {
+    title: "SecureConnect",
+    description:
+      "MERN application with JWT-based login and registration.",
+    link: "https://github.com/Dulakshi-2002/SecureConnect",
+  },
+  {
+    title: "Telegram Bot",
+    description:
+      "AI joke bot built with LangChain and the Hugging Face API, deployed on Railway.",
+    link: "https://github.com/Sandali0726/Telegram-Bot",
+  },
+];
+
+export const skills = [
+  {
+    category: "Languages",
+    items: [
+      "Java",
+      "Python",
+      "C++",
+      "Scala",
+      "TypeScript",
+      "JavaScript",
+      "HTML/CSS",
+    ],
+  },
+  {
+    category: "Frameworks",
+    items: [
+      "Spring Boot",
+      "React",
+      "Redux",
+      "Next.js",
+      "Node.js",
+      "Express.js",
+      "gRPC",
+      "Tailwind CSS",
+    ],
+  },
+  {
+    category: "Testing & Quality",
+    items: ["JUnit", "Jest", "Cucumber (BDD)", "SonarQube"],
+  },
+  {
+    category: "Databases",
+    items: ["PostgreSQL", "MySQL", "Oracle DB", "MongoDB", "Supabase"],
+  },
+  {
+    category: "Tools & Platforms",
+    items: [
+      "Git",
+      "GitHub",
+      "Bitbucket",
+      "Docker",
+      "Apache Kafka",
+      "Postman",
+      "Jira",
+      "Vercel",
+      "Railway",
+      "Cloudinary",
+      "Figma",
+    ],
+  },
+  {
+    category: "Concepts",
+    items: [
+      "Full-Stack Development",
+      "Microservices",
+      "REST APIs",
+      "WebSockets",
+      "Event-Driven Architecture",
+      "OOP",
+      "Data Structures & Algorithms",
+    ],
+  },
+  {
+    category: "Soft Skills",
+    items: ["Leadership", "Teamwork", "Communication", "Time Management"],
+  },
+  {
+    category: "Spoken Languages",
+    items: ["Sinhala (Native)", "English (Fluent)"],
+  },
+];
+
+export const certifications = [
+  {
+    name: "Docker Certified Associate (DCA) Specialization",
+    issuer: "LearnKartS, Coursera",
+    link: "https://www.coursera.org/account/accomplishments/specialization/ER8C8CKXMYEO",
+  },
+  {
+    name: "AWS Cloud Practitioner Essentials",
+    issuer: "Amazon Web Services",
+    link: "https://drive.google.com/file/d/1Rf6GdEHP0zCCgeQyd1i1ejSX66Vr8CSZ/view",
+  },
+];
+
+export const achievements = [
+  { name: "Hackelite 3.0 (2026)", result: "Finalist" },
+  {
+    name: "ComFix 2025",
+    result: "Finalist",
+    link: "https://www.linkedin.com/feed/update/urn:li:activity:7335206407710941186/",
+  },
+  {
+    name: "SLT-Mobitel Code Blast 2.0 (2025)",
+    result: "Finalist (Team Leader, AgriLink)",
+    link: "https://www.linkedin.com/feed/update/urn:li:activity:7417062391223463936/",
+  },
+];
+
+export const activities = [
+  "Logistics Committee – RoboGames 2024",
+  "Partnership Development Team – CSE 40",
+  "Programme & Logistics Committee – IEEE RAS",
+  "Publicity Committee – IEEE NPSS",
+  "Events Committee – Stratum 2025",
+  "Programme Committee – Rise Up Mora 2025",
+  "Publicity Committee – Beyond The Pages (IEEE RAS)",
+];

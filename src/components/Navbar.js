@@ -1,98 +1,71 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import { profile } from "../data";
+
+const links = [
+  { href: "#about", label: "About" },
+  { href: "#experience", label: "Experience" },
+  { href: "#skills", label: "Skills" },
+  { href: "#projects", label: "Projects" },
+  { href: "#achievements", label: "Achievements" },
+  { href: "#contact", label: "Contact" },
+];
+
 export default function Navbar() {
-  const [isMenuopen, setMenuOpen] = useState(false);
+  const [isMenuOpen, setMenuOpen] = useState(false);
   return (
-    <>
-      <nav className="w-full h-max bg-gradient-to-r from-indigo-400 via-purple-500 to-teal-500 shadow-lg">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            {/* logo and brand */}
-            <div className="flex items-center">
-              <div className="flex-shrink-0">
-                <span className="text-2xl font-bold text-white bg-opacity-20 bg-white px-3 py-1 rounded-lg">
-                  SJ
-                </span>
-              </div>
-              <div className="md:block hidden ml-4">
-                <span className="text-white font-semibold text-lg">
-                  Sandali Jayawardhana
-                </span>
-              </div>
-              <div>
-                {/*Desktop Navigation Links*/}
-                <div className="hidden md:block">
-                  <ul className="flex space-x-8">
-                    <li>
-                      <a
-                        href="#about"
-                        className="text-white hover:text-teal-200 px-3 py-2 rounded-md text-sm font-medium"
-                      >
-                        About
-                      </a>
-                    </li>
-                    <li>
-                      <a className="text-white hover:text-teal-200 px-3 py-2 rounded-md text-sm font-medium">
-                        Skills
-                      </a>
-                    </li>
-                    <li>
-                      <a className="text-white hover:text-teal-200 px-3 py-2 rounded-md text-sm font-medium">
-                        Tracer
-                      </a>
-                    </li>
-                    <li>
-                      <a className="text-white hover:text-teal-200 px-3 py-2 rounded-md text-sm font-medium">
-                        Projects
-                      </a>
-                    </li>
-                    <li>
-                      <a className="text-white hover:text-teal-200 px-3 py-2 rounded-md text-sm font-medium">
-                        Contacts
-                      </a>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              {/* Mobile navigation */}
-              <div className="md:hidden">
-                <button
-                  onClick={() => setMenuOpen(!isMenuopen)}
-                  className="text-white hover:text-teal-200 focus:outline-none transition-color duration-200"
+    <nav className="sticky top-0 z-50 w-full bg-gradient-to-r from-indigo-500 via-purple-500 to-teal-500 shadow-lg">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16">
+          <a href="#about" className="flex items-center">
+            <span className="text-2xl font-bold text-white bg-white/20 px-3 py-1 rounded-lg">
+              {profile.initials}
+            </span>
+            <span className="hidden md:block ml-4 text-white font-semibold text-lg">
+              {profile.name}
+            </span>
+          </a>
+
+          {/* Desktop navigation */}
+          <ul className="hidden md:flex space-x-2">
+            {links.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className="text-white hover:text-teal-100 px-3 py-2 rounded-md text-sm font-medium"
                 >
-                  {isMenuopen ? (
-                    <X className="h-6 w-6" />
-                  ) : (
-                    <Menu className="w-6 h-6" />
-                  )}
-                </button>
-              </div>
-            </div>
-          </div>
-          {/* Mobile navigation */}
-          {isMenuopen && (
-            <div className="md:hidden bg-gradient-to-b from-indigo-600 to-purple-600">
-              <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a className="text-white hover:text-teal-400 block px-3 py-2 rounded-md transition-color duration-200">
-                  About
+                  {link.label}
                 </a>
-                <a className="text-white hover:text-teal-400 block px-3 py-2 rounded-md transition-color duration-200">
-                  Skill
-                </a>
-                <a className="text-white hover:text-teal-400 block px-3 py-2 rounded-md transition-color duration-200">
-                  Tracer
-                </a>
-                <a className="text-white hover:text-teal-400 block px-3 py-2 rounded-md transition-color duration-200">
-                  Projects
-                </a>
-                <a className="text-white hover:text-teal-400 block px-3 py-2 rounded-md transition-color duration-200">
-                  Contacts
-                </a>
-              </div>
-            </div>
-          )}
+              </li>
+            ))}
+          </ul>
+
+          {/* Mobile menu button */}
+          <button
+            onClick={() => setMenuOpen(!isMenuOpen)}
+            className="md:hidden text-white hover:text-teal-100 focus:outline-none"
+            aria-label="Toggle menu"
+          >
+            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
         </div>
-      </nav>
-    </>
+
+        {/* Mobile navigation */}
+        {isMenuOpen && (
+          <div className="md:hidden pb-3 space-y-1">
+            {links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className="text-white hover:bg-white/10 block px-3 py-2 rounded-md"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </nav>
   );
 }
