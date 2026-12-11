@@ -3,8 +3,6 @@ import { ExternalLink, Github, ChevronDown, ChevronUp } from "lucide-react";
 import { projects, otherProjects, githubProfile } from "../data";
 import { SectionTitle, TagList, BulletList } from "./ui";
 
-const VISIBLE_POINTS = 2;
-
 // Real screenshot if the project has one, otherwise themed placeholder art.
 function ProjectImage({ project }) {
   if (project.image) {
@@ -32,65 +30,69 @@ function ProjectImage({ project }) {
   );
 }
 
+// Collapsed: picture, title and GitHub link. "Show more" reveals the details and tech stack.
 function ProjectCard({ project }) {
   const [expanded, setExpanded] = useState(false);
-  const hasMore = project.points.length > VISIBLE_POINTS;
-  const points = expanded ? project.points : project.points.slice(0, VISIBLE_POINTS);
 
   return (
     <div className="flex flex-col overflow-hidden bg-white dark:bg-gray-900 rounded-xl shadow-lg dark:shadow-black/50 border border-gray-200 dark:border-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 transition-colors duration-200">
       <ProjectImage project={project} />
       <div className="flex flex-col flex-grow p-6">
-        <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
-          {project.title}
-        </h3>
-        <div className="flex flex-wrap justify-between gap-x-4 text-sm mt-1 mb-4">
-          {project.subtitle && (
-            <span className="text-indigo-600 dark:text-indigo-400 font-medium">
-              {project.subtitle}
-            </span>
-          )}
-          {project.period && (
-            <span className="text-gray-500">{project.period}</span>
-          )}
+        {/* Fixed minimum height so collapsed cards line up even with long titles */}
+        <div className="lg:min-h-[8rem]">
+          <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
+            {project.title}
+          </h3>
+          <div className="flex flex-wrap justify-between gap-x-4 text-sm mt-1">
+            {project.subtitle && (
+              <span className="text-indigo-600 dark:text-indigo-400 font-medium">
+                {project.subtitle}
+              </span>
+            )}
+            {project.period && (
+              <span className="text-gray-500">{project.period}</span>
+            )}
+          </div>
         </div>
 
-        <div className="flex-grow mb-5">
-          <BulletList items={points} />
-          {hasMore && (
-            <button
-              onClick={() => setExpanded(!expanded)}
-              className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:underline"
-            >
-              {expanded ? (
-                <>
-                  Show less <ChevronUp className="h-4 w-4" />
-                </>
-              ) : (
-                <>
-                  Show more <ChevronDown className="h-4 w-4" />
-                </>
-              )}
-            </button>
-          )}
-        </div>
-
-        <div className="mb-5">
-          <TagList items={project.tech} />
-        </div>
-
-        {project.link && (
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 font-semibold"
-          >
-            <Github className="w-4 h-4 mr-2" />
-            View on GitHub
-            <ExternalLink className="w-4 h-4 ml-2" />
-          </a>
+        {expanded && (
+          <div className="mt-5 space-y-5">
+            <BulletList items={project.points} />
+            <TagList items={project.tech} />
+          </div>
         )}
+
+        <div className="mt-auto pt-5 flex flex-wrap items-center justify-between gap-3">
+          {project.link ? (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 font-semibold"
+            >
+              <Github className="w-4 h-4 mr-2" />
+              View on GitHub
+              <ExternalLink className="w-4 h-4 ml-2" />
+            </a>
+          ) : (
+            <span />
+          )}
+          <button
+            onClick={() => setExpanded(!expanded)}
+            aria-expanded={expanded}
+            className="inline-flex items-center gap-1 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400"
+          >
+            {expanded ? (
+              <>
+                Show less <ChevronUp className="h-4 w-4" />
+              </>
+            ) : (
+              <>
+                Show more <ChevronDown className="h-4 w-4" />
+              </>
+            )}
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -98,14 +100,17 @@ function ProjectCard({ project }) {
 
 export default function Project() {
   return (
-    <section id="projects" className="scroll-mt-16 w-full bg-white dark:bg-black py-16">
+    <section
+      id="projects"
+      className="scroll-mt-16 w-full bg-white dark:bg-black py-16"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionTitle
           title="Featured Projects"
           subtitle="Selected projects in full-stack development, microservices and research"
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
           {projects.map((project) => (
             <ProjectCard key={project.title} project={project} />
           ))}
