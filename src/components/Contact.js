@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Mail, Github, Linkedin } from "lucide-react";
-import { profile } from "../data";
+import { profile, contactForm } from "../data";
 import { SectionTitle } from "./ui";
 
 export default function Contact() {
@@ -15,15 +15,33 @@ export default function Contact() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  // Opens the visitor's email app with the message filled in.
-  const handleSubmit = (e) => {
+  // "idle" | "sending" | "sent" | "error"
+  const [status, setStatus] = useState("idle");
+
+  // Sends the message through Web3Forms; it arrives in the inbox linked to the access key.
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio Contact: ${formData.name}`);
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    );
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
-    setFormData({ name: "", email: "", message: "" });
+    setStatus("sending");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: contactForm.accessKey,
+          subject: `Portfolio Contact: ${formData.name}`,
+          from_name: "Portfolio website",
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+        }),
+      });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.message);
+      setStatus("sent");
+      setFormData({ name: "", email: "", message: "" });
+    } catch (err) {
+      setStatus("error");
+    }
   };
 
   const inputClass =
@@ -118,10 +136,25 @@ export default function Contact() {
             </div>
             <button
               type="submit"
-              className="w-full px-6 py-3 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold hover:opacity-90"
+              disabled={status === "sending"}
+              className="w-full px-6 py-3 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold hover:opacity-90 disabled:opacity-60 disabled:cursor-wait"
             >
-              Send Message
+              {status === "sending" ? "Sending..." : "Send Message"}
             </button>
+            {status === "sent" && (
+              <p role="status" className="text-center text-green-600 dark:text-green-400 font-medium">
+                Thanks! Your message has been sent. I'll get back to you soon.
+              </p>
+            )}
+            {status === "error" && (
+              <p role="alert" className="text-center text-red-600 dark:text-red-400">
+                Sorry, the message couldn't be sent. Please email me at{" "}
+                <a href={`mailto:${profile.email}`} className="underline">
+                  {profile.email}
+                </a>
+                .
+              </p>
+            )}
           </form>
         </div>
       </div>

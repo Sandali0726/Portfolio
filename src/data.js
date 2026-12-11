@@ -27,6 +27,12 @@ export const profile = {
   },
 };
 
+// Contact form delivery (Web3Forms). Messages go to the email registered with this key.
+// The key is public by design: it can only be used to send messages to that inbox.
+export const contactForm = {
+  accessKey: "ecf1954b-0508-4c38-8bea-22f9899afb27",
+};
+
 export const experience = [
   {
     company: "Information Systems Associates (ISA) (Pvt) Ltd",
