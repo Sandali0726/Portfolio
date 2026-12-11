@@ -9,7 +9,7 @@ import Footer from "./components/Footer";
 
 export default function App() {
   return (
-    <div className="font-sans bg-black text-gray-100 min-h-screen">
+    <div className="font-sans bg-white text-gray-900 dark:bg-black dark:text-gray-100 min-h-screen">
       <Navbar />
       <About />
       <Experience />

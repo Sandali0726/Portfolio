@@ -1,9 +1,20 @@
 // All portfolio content lives here, so the site can be kept in sync with the CV.
+import {
+  Radar,
+  UtensilsCrossed,
+  Dumbbell,
+  Sprout,
+  Wifi,
+  Landmark,
+} from "lucide-react";
 
 export const profile = {
   name: "Sandali Jayawardhana",
   initials: "SJ",
+  role: "Software Engineer",
   title: "Computer Science & Engineering Undergraduate | Software Engineer",
+  // Replace this file in /public to update the downloadable CV.
+  cv: "Sandali_Jayawardhana_CV.pdf",
   about:
     "Motivated Computer Science and Engineering undergraduate with a strong interest in solving complex problems through software engineering disciplines. Experienced in full-stack development, passionate about designing efficient and scalable software solutions. A dedicated learner and collaborative team member committed to creating high-quality, user-centered solutions that address real-world challenges.",
   email: "sandali.22@cse.mrt.ac.lk",
@@ -79,6 +90,7 @@ export const projects = [
   {
     title:
       "GPU-Accelerated Real-Time Small Multi-Drone Detection and Classification Using Radar",
+    visual: { icon: Radar, gradient: "from-slate-900 via-indigo-900 to-cyan-700" },
     subtitle: "Final Year Project (Ongoing)",
     period: "May 2026 – Present",
     points: [
@@ -102,6 +114,7 @@ export const projects = [
   },
   {
     title: "Yumy – Food Delivery Platform",
+    visual: { icon: UtensilsCrossed, gradient: "from-orange-500 via-rose-500 to-pink-600" },
     subtitle: "Internship Project",
     period: "Dec 2025 – Jan 2026",
     link: "https://github.com/Sandali0726/Food-Delivery-App",
@@ -128,6 +141,7 @@ export const projects = [
   },
   {
     title: "FitNest – Fitness & Subscription Platform",
+    visual: { icon: Dumbbell, gradient: "from-emerald-500 via-teal-600 to-cyan-700" },
     period: "Jul 2025 – Oct 2025",
     link: "https://github.com/hirunanimesh/FitNest",
     points: [
@@ -151,6 +165,7 @@ export const projects = [
   },
   {
     title: "AgriLink – Agricultural Price Intelligence Platform",
+    visual: { icon: Sprout, gradient: "from-lime-500 via-green-600 to-emerald-800" },
     subtitle: "Team Leader | SLT-Mobitel Code Blast 2.0 (Finalist)",
     link: "https://github.com/mSpace-dev/mspace-project",
     points: [
@@ -172,6 +187,10 @@ export const projects = [
   },
   {
     title: "Campus Wi-Fi vs Cellular Performance Study",
+    image: "projects/campus-wifi.jpg",
+    // Show the whole picture (it is wider than the card) on its own background colour.
+    imageClass: "object-contain bg-[#13213c]",
+    visual: { icon: Wifi, gradient: "from-sky-500 via-blue-600 to-indigo-800" },
     period: "Nov 2026 – Dec 2026",
     link: "https://github.com/Sandali0726/Campus-wifi-vs-cellular",
     points: [
@@ -192,6 +211,7 @@ export const projects = [
   },
   {
     title: "Bank Management System",
+    visual: { icon: Landmark, gradient: "from-blue-800 via-indigo-700 to-violet-700" },
     link: "https://github.com/Kisara-k/bank-sys",
     points: [
       "Banking system with Savings, Checking and Fixed Deposit accounts, same-bank fund transfers and withdrawals with account-type limits.",
@@ -202,6 +222,8 @@ export const projects = [
     tech: ["React.js", "Axios", "Node.js", "Express.js", "MySQL"],
   },
 ];
+
+export const githubProfile = "https://github.com/Sandali0726?tab=repositories";
 
 // Earlier projects that are not on the CV, shown in a compact list.
 export const otherProjects = [

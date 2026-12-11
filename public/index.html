@@ -1,18 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
+    <title>Sandali Jayawardhana | Software Engineer</title>
     <meta
       name="description"
-      content="Sandali Jayawardhana – Computer Science & Engineering undergraduate at the University of Moratuwa and software engineer."
+      content="Portfolio of Sandali Jayawardhana – Computer Science & Engineering undergraduate at the University of Moratuwa and software engineer (Java, Spring Boot, React, microservices)."
     />
+    <link rel="icon" type="image/svg+xml" href="%PUBLIC_URL%/favicon.svg" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/og-image.png" />
+
+    <!-- Link previews on LinkedIn, WhatsApp, etc. Change SITE_URL below if the site moves. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sandali Jayawardhana | Software Engineer" />
+    <meta
+      property="og:description"
+      content="CSE undergraduate at the University of Moratuwa. Full-stack and backend projects with Java, Spring Boot, React, Kafka and more."
+    />
+    <meta property="og:url" content="https://sandali0726.github.io/" />
+    <meta property="og:image" content="https://sandali0726.github.io/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://sandali0726.github.io/og-image.png" />
+
+    <!-- Apply the saved theme before the page draws, so there is no flash. Dark by default. -->
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "light") {
+          document.documentElement.classList.remove("dark");
+        }
+      } catch (e) {}
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { darkMode: "class" };
+    </script>
     <style>
-      html { scroll-behavior: smooth; background: #000; color-scheme: dark; }
+      html { scroll-behavior: smooth; background: #fff; }
+      html.dark { background: #000; color-scheme: dark; }
     </style>
-    <title>Sandali Jayawardhana | Portfolio</title>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>

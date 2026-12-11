@@ -5,15 +5,15 @@ import { SectionTitle, TagList, BulletList } from "./ui";
 
 function TimelineCard({ icon: Icon, title, subtitle, period, children }) {
   return (
-    <div className="bg-gray-900 p-6 sm:p-8 rounded-xl shadow-md shadow-black/50 border border-gray-800 hover:shadow-xl transition-shadow duration-200">
+    <div className="bg-white dark:bg-gray-900 p-6 sm:p-8 rounded-xl shadow-md dark:shadow-black/50 border border-gray-200 dark:border-gray-800 hover:shadow-xl transition-shadow duration-200">
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
         <div className="flex gap-4">
           <div className="flex-shrink-0 h-11 w-11 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 text-white flex items-center justify-center">
             <Icon className="h-6 w-6" />
           </div>
           <div>
-            <h3 className="text-xl font-semibold text-gray-100">{title}</h3>
-            <p className="text-indigo-400 font-medium">{subtitle}</p>
+            <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100">{title}</h3>
+            <p className="text-indigo-600 dark:text-indigo-400 font-medium">{subtitle}</p>
           </div>
         </div>
         {period && (
@@ -29,7 +29,7 @@ function TimelineCard({ icon: Icon, title, subtitle, period, children }) {
 
 export default function Experience() {
   return (
-    <section id="experience" className="scroll-mt-16 w-full bg-black py-16">
+    <section id="experience" className="scroll-mt-16 w-full bg-gray-50 dark:bg-black py-16">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionTitle title="Work Experience" />
         <div className="space-y-8 mb-20">

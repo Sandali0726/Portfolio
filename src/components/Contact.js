@@ -27,12 +27,12 @@ export default function Contact() {
   };
 
   const inputClass =
-    "mt-1 block w-full border border-gray-700 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500";
+    "mt-1 block w-full border border-gray-300 dark:border-gray-700 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500";
 
   return (
     <section
       id="contact"
-      className="scroll-mt-16 w-full bg-black py-16"
+      className="scroll-mt-16 w-full bg-white dark:bg-black py-16"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionTitle
@@ -69,10 +69,10 @@ export default function Contact() {
 
           <form
             onSubmit={handleSubmit}
-            className="md:col-span-3 bg-gray-900 p-8 rounded-xl shadow-lg shadow-black/50 border border-gray-800 space-y-5"
+            className="md:col-span-3 bg-white dark:bg-gray-900 p-8 rounded-xl shadow-lg dark:shadow-black/50 border border-gray-200 dark:border-gray-800 space-y-5"
           >
             <div>
-              <label htmlFor="name" className="block text-sm font-medium text-gray-300">
+              <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
                 Name
               </label>
               <input
@@ -87,7 +87,7 @@ export default function Contact() {
               />
             </div>
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-300">
+              <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
                 Email
               </label>
               <input
@@ -102,7 +102,7 @@ export default function Contact() {
               />
             </div>
             <div>
-              <label htmlFor="message" className="block text-sm font-medium text-gray-300">
+              <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
                 Message
               </label>
               <textarea
