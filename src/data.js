@@ -352,8 +352,8 @@ export const achievements = [
   },
 ];
 
-// Volunteering roles. `images` open in a pop-up; the first one is the card thumbnail.
-// `thumbPosition` picks which part of the picture shows in the card (CSS object-position).
+// Volunteering roles. `images` open in a pop-up; the first one is shown in the circle.
+// `thumbPosition` picks which part of the picture shows in the circle (CSS object-position).
 export const volunteering = [
   {
     role: "Events Committee Member",
@@ -368,17 +368,13 @@ export const volunteering = [
     org: "IEEE Student Branch, University of Moratuwa",
     period: "2025",
     images: ["volunteering/rise-up-mora-2025.jpg"],
-    thumbPosition: "center 15%",
   },
   {
     role: "Publicity Committee Member",
     event: "Beyond The Pages 1.0",
     org: "IEEE Robotics & Automation Society, University of Moratuwa",
     period: "Mar – May 2025",
-    images: [
-      "volunteering/beyond-the-pages-certificate.jpg",
-      "volunteering/beyond-the-pages-publicity.jpg",
-    ],
+    images: ["volunteering/beyond-the-pages-publicity.jpg"],
   },
   {
     role: "Programme & Logistics Committee Member",
@@ -386,7 +382,6 @@ export const volunteering = [
     org: "IEEE Robotics & Automation Society, University of Moratuwa",
     period: "2024 – 2025",
     images: ["volunteering/ieee-ras-programme-logistics.jpg"],
-    thumbPosition: "center 20%",
   },
   {
     role: "Publicity Committee Member",
@@ -394,7 +389,6 @@ export const volunteering = [
     org: "IEEE Nuclear & Plasma Sciences Society, University of Moratuwa",
     period: "2024 – 2025",
     images: ["volunteering/ieee-npss-publicity.jpg"],
-    thumbPosition: "center 20%",
   },
   {
     role: "Logistics Committee Member",

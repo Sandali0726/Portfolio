@@ -87,40 +87,35 @@ function Lightbox({ item, index, onClose, onMove }) {
   );
 }
 
+// Round picture; clicking it opens the full image.
 function Thumbnail({ item, onOpen }) {
+  const circle =
+    "relative flex-shrink-0 h-24 w-24 sm:h-28 sm:w-28 rounded-full overflow-hidden ring-2 ring-indigo-500/40";
   if (item.images.length === 0) {
     return (
-      <div className="relative h-48 w-full overflow-hidden bg-gradient-to-br from-indigo-600 via-purple-600 to-teal-500 flex items-center justify-center">
-        <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:18px_18px]" />
-        <div className="relative h-20 w-20 rounded-2xl bg-white/15 border border-white/30 flex items-center justify-center">
-          <HeartHandshake className="h-10 w-10 text-white" />
-        </div>
+      <div
+        className={`${circle} bg-gradient-to-br from-indigo-600 via-purple-600 to-teal-500 flex items-center justify-center`}
+      >
+        <HeartHandshake className="h-10 w-10 text-white" />
       </div>
     );
   }
   return (
     <button
       onClick={onOpen}
-      className="group relative block h-48 w-full overflow-hidden bg-gray-100 dark:bg-gray-800"
-      aria-label={`View images for ${item.event}`}
+      className={`${circle} group bg-gray-100 dark:bg-gray-800 hover:ring-indigo-500 transition`}
+      aria-label={`View image for ${item.event}`}
     >
       <img
         src={imgUrl(item.images[0])}
         alt={`${item.role} – ${item.event}`}
         loading="lazy"
         style={{ objectPosition: item.thumbPosition || "center" }}
-        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
       />
       <span className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-300 flex items-center justify-center">
-        <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 inline-flex items-center gap-2 text-white font-semibold">
-          <Images className="h-5 w-5" /> View
-        </span>
+        <Images className="h-6 w-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
       </span>
-      {item.images.length > 1 && (
-        <span className="absolute top-2 right-2 rounded-full bg-black/60 text-white text-xs px-2 py-1">
-          {item.images.length} images
-        </span>
-      )}
     </button>
   );
 }
@@ -141,23 +136,20 @@ export default function Volunteering() {
           title="Volunteering"
           subtitle="Committees and events I have contributed to at the University of Moratuwa"
         />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10 max-w-6xl mx-auto">
           {volunteering.map((item) => (
-            <div
-              key={item.role + item.event}
-              className="flex flex-col overflow-hidden bg-white dark:bg-gray-900 rounded-xl shadow-md dark:shadow-black/50 border border-gray-200 dark:border-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 transition-colors duration-200"
-            >
+            <div key={item.role + item.event} className="flex items-center gap-5">
               <Thumbnail item={item} onOpen={() => setOpen({ item, index: 0 })} />
-              <div className="p-5">
-                <p className="text-sm font-semibold text-indigo-600 dark:text-indigo-400">
-                  {item.event}
-                </p>
-                <h3 className="mt-1 font-semibold text-gray-900 dark:text-gray-100">
+              <div>
+                <h3 className="font-semibold text-gray-900 dark:text-gray-100">
                   {item.role}
                 </h3>
-                <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">{item.org}</p>
+                <p className="text-indigo-600 dark:text-indigo-400 font-medium">
+                  {item.event}
+                </p>
+                <p className="text-sm text-gray-600 dark:text-gray-400">{item.org}</p>
                 {item.period && (
-                  <p className="mt-2 text-xs text-gray-500">{item.period}</p>
+                  <p className="mt-1 text-sm text-gray-500">{item.period}</p>
                 )}
               </div>
             </div>
