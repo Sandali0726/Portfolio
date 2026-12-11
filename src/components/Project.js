@@ -39,20 +39,15 @@ function ProjectCard({ project }) {
       <ProjectImage project={project} />
       <div className="flex flex-col flex-grow p-6">
         {/* Fixed minimum height so collapsed cards line up even with long titles */}
-        <div className="lg:min-h-[8rem]">
+        <div className="lg:min-h-[6.5rem]">
           <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
             {project.title}
           </h3>
-          <div className="flex flex-wrap justify-between gap-x-4 text-sm mt-1">
-            {project.subtitle && (
-              <span className="text-indigo-600 dark:text-indigo-400 font-medium">
-                {project.subtitle}
-              </span>
-            )}
-            {project.period && (
-              <span className="text-gray-500">{project.period}</span>
-            )}
-          </div>
+          {project.subtitle && (
+            <p className="text-sm mt-1 text-indigo-600 dark:text-indigo-400 font-medium">
+              {project.subtitle}
+            </p>
+          )}
         </div>
 
         {expanded && (
