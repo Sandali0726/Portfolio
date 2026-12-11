@@ -338,17 +338,30 @@ export const certifications = [
   },
 ];
 
+// Competitions. `image` is shown on the card and opens full size when clicked.
 export const achievements = [
-  { name: "Hackelite 3.0 (2026)", result: "Finalist" },
   {
-    name: "ComFix 2025",
+    name: "SLT-Mobitel Code Blast 2.0",
     result: "Finalist",
-    link: "https://www.linkedin.com/feed/update/urn:li:activity:7335206407710941186/",
+    detail: "Team Leader – AgriLink",
+    date: "2025",
+    image: "competitions/codeblast-2025.jpg",
+    link: "https://www.linkedin.com/feed/update/urn:li:activity:7417062391223463936/",
   },
   {
-    name: "SLT-Mobitel Code Blast 2.0 (2025)",
-    result: "Finalist (Team Leader, AgriLink)",
-    link: "https://www.linkedin.com/feed/update/urn:li:activity:7417062391223463936/",
+    name: "Hackelite 3.0",
+    result: "Finalist",
+    detail: "Team Stack Overlords",
+    date: "2026",
+    image: "competitions/hackelite-3.jpg",
+  },
+  {
+    name: "ComFix 2025 – Communication Ideathon",
+    result: "Finalist (Final 10)",
+    detail: "Team Techtitan",
+    date: "Jun 2025",
+    image: "competitions/comfix-2025-certificate.jpg",
+    link: "https://www.linkedin.com/feed/update/urn:li:activity:7335206407710941186/",
   },
 ];
 

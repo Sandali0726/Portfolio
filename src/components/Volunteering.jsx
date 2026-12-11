@@ -1,91 +1,8 @@
-import React, { useEffect, useState } from "react";
-import { HeartHandshake, Images, X, ChevronLeft, ChevronRight } from "lucide-react";
+import React, { useState } from "react";
+import { HeartHandshake, Images } from "lucide-react";
 import { volunteering } from "../data";
 import { SectionTitle } from "./ui";
-
-const imgUrl = (path) => `${process.env.PUBLIC_URL}/${path}`;
-
-// Full-size image viewer. Esc closes it; arrow keys move between images.
-function Lightbox({ item, index, onClose, onMove }) {
-  const count = item.images.length;
-
-  useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === "Escape") onClose();
-      if (e.key === "ArrowRight" && count > 1) onMove(1);
-      if (e.key === "ArrowLeft" && count > 1) onMove(-1);
-    };
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [count, onClose, onMove]);
-
-  const navButton =
-    "absolute top-1/2 -translate-y-1/2 h-11 w-11 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center";
-
-  return (
-    <div
-      className="fixed inset-0 z-[70] bg-black/90 flex flex-col items-center justify-center p-4"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-label={`${item.event} images`}
-    >
-      <button
-        onClick={onClose}
-        className="absolute top-4 right-4 h-11 w-11 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center"
-        aria-label="Close"
-      >
-        <X className="h-6 w-6" />
-      </button>
-
-      <img
-        src={imgUrl(item.images[index])}
-        alt={`${item.role} – ${item.event}`}
-        onClick={(e) => e.stopPropagation()}
-        className="max-h-[80vh] max-w-full rounded-lg shadow-2xl object-contain"
-      />
-      <p className="mt-4 text-center text-white" onClick={(e) => e.stopPropagation()}>
-        <span className="font-semibold">{item.event}</span>
-        <span className="text-white/70"> · {item.role}</span>
-        {count > 1 && (
-          <span className="text-white/70">
-            {" "}
-            · {index + 1} / {count}
-          </span>
-        )}
-      </p>
-
-      {count > 1 && (
-        <>
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              onMove(-1);
-            }}
-            className={`${navButton} left-4`}
-            aria-label="Previous image"
-          >
-            <ChevronLeft className="h-6 w-6" />
-          </button>
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              onMove(1);
-            }}
-            className={`${navButton} right-4`}
-            aria-label="Next image"
-          >
-            <ChevronRight className="h-6 w-6" />
-          </button>
-        </>
-      )}
-    </div>
-  );
-}
+import Lightbox, { imgUrl } from "./Lightbox";
 
 // Round picture; clicking it opens the full image.
 function Thumbnail({ item, onOpen }) {
@@ -159,8 +76,10 @@ export default function Volunteering() {
 
       {open && (
         <Lightbox
-          item={open.item}
+          images={open.item.images}
           index={open.index}
+          title={open.item.event}
+          subtitle={open.item.role}
           onClose={() => setOpen(null)}
           onMove={move}
         />
