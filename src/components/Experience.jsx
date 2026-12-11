@@ -3,14 +3,26 @@ import { Briefcase, GraduationCap } from "lucide-react";
 import { experience, education } from "../data";
 import { SectionTitle, TagList, BulletList } from "./ui";
 
-function TimelineCard({ icon: Icon, title, subtitle, period, children }) {
+function TimelineCard({ icon: Icon, logo, logoFill, title, subtitle, period, children }) {
   return (
     <div className="bg-white dark:bg-gray-900 p-6 sm:p-8 rounded-xl shadow-md dark:shadow-black/50 border border-gray-200 dark:border-gray-800 hover:shadow-xl transition-shadow duration-200">
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
         <div className="flex gap-4">
-          <div className="flex-shrink-0 h-11 w-11 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 text-white flex items-center justify-center">
-            <Icon className="h-6 w-6" />
-          </div>
+          {logo ? (
+            <img
+              src={`${process.env.PUBLIC_URL}/${logo}`}
+              alt={`${title} logo`}
+              className={`flex-shrink-0 h-14 w-14 rounded-lg ${
+                logoFill
+                  ? "object-cover"
+                  : "bg-white object-contain p-1 border border-gray-200 dark:border-gray-700"
+              }`}
+            />
+          ) : (
+            <div className="flex-shrink-0 h-14 w-14 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 text-white flex items-center justify-center">
+              <Icon className="h-7 w-7" />
+            </div>
+          )}
           <div>
             <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100">{title}</h3>
             <p className="text-indigo-600 dark:text-indigo-400 font-medium">{subtitle}</p>
@@ -37,6 +49,8 @@ export default function Experience() {
             <TimelineCard
               key={job.company + job.role}
               icon={Briefcase}
+              logo={job.logo}
+              logoFill={job.logoFill}
               title={job.company}
               subtitle={job.role}
               period={job.period}
@@ -53,6 +67,7 @@ export default function Experience() {
             <TimelineCard
               key={edu.school}
               icon={GraduationCap}
+              logo={edu.logo}
               title={edu.school}
               subtitle={edu.degree}
               period={edu.period}

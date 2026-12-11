@@ -30,6 +30,8 @@ export const profile = {
 export const experience = [
   {
     company: "Information Systems Associates (ISA) (Pvt) Ltd",
+    logo: "logos/isa.png",
+    logoFill: true, // the logo has its own background, so show it edge to edge
     role: "Software Engineering Intern | AeroPORT Team (Departure Control System)",
     period: "Dec 2025 – May 2026",
     points: [
@@ -59,6 +61,7 @@ export const experience = [
   },
   {
     company: "University of Moratuwa",
+    logo: "logos/uom.png",
     role: "Teaching Assistant | Communication Skills",
     period: "Jul 2026 – Dec 2026",
     points: [
@@ -71,6 +74,7 @@ export const experience = [
 export const education = [
   {
     school: "University of Moratuwa",
+    logo: "logos/uom.png",
     degree: "B.Sc. Engineering (Hons) in Computer Science & Engineering",
     period: "2023 – Present",
     details: ["CGPA: 3.48 / 4.00"],
